@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-lawyer
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lawyerattorneyportal.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-lawyer")
+  (:iri-base "https://itonami.cloud/ns/lawyer-attorney-portal#")
+
+  (class :lawyer-attorney-portal/LegalMatter
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/matterTitle :lawyer-attorney-portal/matterStatus :lawyer-attorney-portal/matterType :lawyer-attorney-portal/priorityLevel :lawyer-attorney-portal/openedAt :lawyer-attorney-portal/closedAt])
+    (:invariant "A LegalMatter must transition through open -> in-progress -> closed in order; closedAt must be null while status is not closed.")
+    (:meaning "Enforces valid state transitions for legal matters"))
+
+  (class :lawyer-attorney-portal/GrantRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/grantTitle :lawyer-attorney-portal/grantStatus :lawyer-attorney-portal/requestedAt :lawyer-attorney-portal/acceptedAt :lawyer-attorney-portal/estimatedHours :lawyer-attorney-portal/requiresUrgency])
+    (:invariant "A GrantRequest in pending status must have acceptedAt as null; once accepted, acceptedAt must be non-null and status must be accepted.")
+    (:meaning "Guarantees grant request integrity"))
+
+  (class :lawyer-attorney-portal/DocumentDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/draftTitle :lawyer-attorney-portal/draftStatus :lawyer-attorney-portal/documentType :lawyer-attorney-portal/wordCount :lawyer-attorney-portal/generatedAt :lawyer-attorney-portal/aiAssisted])
+    (:invariant "A WorkLogEntry's isBillable flag must match the parent LegalMatter's isBillable flag at the time of logging.")
+    (:meaning "Ensures billing consistency across work entries"))
+
+  (class :lawyer-attorney-portal/WorkLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/logDescription :lawyer-attorney-portal/hoursLogged :lawyer-attorney-portal/loggedAt :lawyer-attorney-portal/isBillable :lawyer-attorney-portal/activityCode])
+    (:invariant "A DocumentDraft with aiAssisted=true must have a generatedAt timestamp; aiAssisted=false drafts must have null generatedAt.")
+    (:meaning "Tracks AI involvement in document creation"))
+
+  (class :lawyer-attorney-portal/AttorneyProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/displayName :lawyer-attorney-portal/practiceAreas :lawyer-attorney-portal/barNumber :lawyer-attorney-portal/hourlyRate :lawyer-attorney-portal/isAcceptingGrants :lawyer-attorney-portal/lastActiveAt])
+    (:invariant "An AttorneyProfile with isAcceptingGrants=false must not have any GrantRequests in pending status assigned to them.")
+    (:meaning "Controls grant acceptance eligibility"))
+
+  (class :lawyer-attorney-portal/MatterWorkspace
+    (:extends [:kotoba/Resource])
+    (:implements [:lawyer-attorney-portal/DomainGovernedArtifact])
+    (:primary-key :lawyer-attorney-portal/entityId)
+    (:required [:lawyer-attorney-portal/entityId :lawyer-attorney-portal/workspaceName :lawyer-attorney-portal/workspaceType :lawyer-attorney-portal/isActive :lawyer-attorney-portal/matterCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A workspace aggregation that groups related matters, drafts, and logs for a focused working context."))
+
+  (relation :lawyer-attorney-portal/matterHasWorkLog
+    (:from :lawyer-attorney-portal/LegalMatter)
+    (:to :lawyer-attorney-portal/WorkLogEntry)
+    (:foreign-key :lawyer-attorney-portal/entityId))
+
+  (relation :lawyer-attorney-portal/matterHasDocumentDraft
+    (:from :lawyer-attorney-portal/LegalMatter)
+    (:to :lawyer-attorney-portal/DocumentDraft)
+    (:foreign-key :lawyer-attorney-portal/entityId))
+
+  (relation :lawyer-attorney-portal/grantRequestLinkedToMatter
+    (:from :lawyer-attorney-portal/GrantRequest)
+    (:to :lawyer-attorney-portal/LegalMatter)
+    (:foreign-key :lawyer-attorney-portal/entityId))
+
+  (relation :lawyer-attorney-portal/attorneyProfileOwnsMatter
+    (:from :lawyer-attorney-portal/AttorneyProfile)
+    (:to :lawyer-attorney-portal/LegalMatter)
+    (:foreign-key :lawyer-attorney-portal/entityId))
+
+  (relation :lawyer-attorney-portal/workspaceContainsMatter
+    (:from :lawyer-attorney-portal/MatterWorkspace)
+    (:to :lawyer-attorney-portal/LegalMatter)
+    (:foreign-key :lawyer-attorney-portal/entityId))
+
+  (action :lawyer-attorney-portal/accept-grant-request
+    (:target :lawyer-attorney-portal/GrantRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter."))
+
+  (action :lawyer-attorney-portal/submit-document-draft
+    (:target :lawyer-attorney-portal/DocumentDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a document draft for review, updating its status from drafting to review."))
+
+  (action :lawyer-attorney-portal/log-work-note
+    (:target :lawyer-attorney-portal/WorkLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new time-tracking entry against a matter with hours and activity details."))
+
+  (action :lawyer-attorney-portal/close-legal-matter
+    (:target :lawyer-attorney-portal/LegalMatter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status."))
+
+  (action :lawyer-attorney-portal/create-matter-workspace
+    (:target :lawyer-attorney-portal/MatterWorkspace)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new workspace to group related matters for focused attorney workflow."))
+
+)
