@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-lawyer-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiLawyer",
+  "ontologySha256": "a58028ed711b87c7651804412afe0bb6726b21641c5db9a7ed105ce5bc2d8cf6",
+  "ontologyMetadataSha256": "896843bb4d04b22185847a158852a1ab4e745ea9e9eeaa032552c99b1d47e2bf",
+  "sdkTreeSha256": "e4b16d208197a2cbbb8a2e09fafcbfc9da7943418ac20533ab52a90dc2ee95dd",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3f4f8f50e5b31885f9fae901af310e131790dfbe6184b94e15a239154a72a7a0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6e8cb089b13fa5fbd9107f06cdcf1c3e6c6de4f5da1ff5c2bfb3e144933fa887"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f8566c60c00e16a07207d82646bd3be1e6dc6f92e227d2d4450b60631347d42e"
+    },
+    {
+      "path": "sdk/ontology/actions/acceptGrantRequest.ts",
+      "sha256": "a21b8debda7b0a24c7e7bfd5f49f1277322eb0783c81c6a4caf161cc7a6228bb"
+    },
+    {
+      "path": "sdk/ontology/actions/closeLegalMatter.ts",
+      "sha256": "cd1a1f8097f0af0247f05b17bf0912087cd1595718f22519ad4d618e11967263"
+    },
+    {
+      "path": "sdk/ontology/actions/createMatterWorkspace.ts",
+      "sha256": "4bd2386dc6e8a4943c1663a2ef36ec294fa862c2d6c143713c9f9b47ae3a92ce"
+    },
+    {
+      "path": "sdk/ontology/actions/logWorkNote.ts",
+      "sha256": "c0e09fa987ac3239bf8613f949885057a1617261a83fbd371c49b3078fde0054"
+    },
+    {
+      "path": "sdk/ontology/actions/submitDocumentDraft.ts",
+      "sha256": "578d10c7e3eb8ac9e0c76eeb8d64a7a5d4b423504682837ea18126586db15c0e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "fb90f7a685351c4f47fea20aa2bf51392a792aa1fc156e34fadc52b4a1ed6ef9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "edf9493f9eab3d874dea9afc06a601f53c6e8574d39c8b0ddcb138956b24b3f9"
+    },
+    {
+      "path": "sdk/ontology/objects/AttorneyProfile.ts",
+      "sha256": "8bbc556d7b27a8f056fc59a6830064b70d85705cb7839d9a5db80ee965483a68"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentDraft.ts",
+      "sha256": "0f3049306a9dc29a93dcee211de8ea3a783a58e32964770f9fffe7c075134112"
+    },
+    {
+      "path": "sdk/ontology/objects/GrantRequest.ts",
+      "sha256": "b2193eab10aa415571c5d249d18cd421ebf6851d7afdc6fff58da8faeff503d4"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalMatter.ts",
+      "sha256": "fd73a37600175d42a4e0a62ac2b41ff9811dc069e11453e2fe7fc387519a2f8e"
+    },
+    {
+      "path": "sdk/ontology/objects/MatterWorkspace.ts",
+      "sha256": "2b0398eaaad8966c005be2aa0ee107dde1adb1b24ecfa80930d56b701fdf9bfd"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkLogEntry.ts",
+      "sha256": "a030cc55c1921e0f7d2720ab71916673b5e43fc2867c65d674989f7dac9c8e95"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
