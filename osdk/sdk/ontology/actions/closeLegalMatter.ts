@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeLegalMatter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    closedAt: {
-      displayName: 'ClosedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +35,12 @@ export namespace closeLegalMatter {
       nullable: false;
       type: 'string';
     };
+    estimatedHours: {
+      displayName: 'EstimatedHours';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -46,6 +52,12 @@ export namespace closeLegalMatter {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    isUrgent: {
+      displayName: 'IsUrgent';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     matterStatus: {
       displayName: 'MatterStatus';
@@ -59,10 +71,10 @@ export namespace closeLegalMatter {
       nullable: false;
       type: 'string';
     };
-    matterType: {
-      displayName: 'MatterType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     openedAt: {
@@ -74,8 +86,14 @@ export namespace closeLegalMatter {
     priorityLevel: {
       displayName: 'PriorityLevel';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,10 @@ export namespace closeLegalMatter {
   };
 
   /**
-   * Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status.
+   * Closes an open legal matter, setting the closedAt timestamp and deactivating its workspace.
    */
   export interface Params {
-    readonly closedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,19 +121,25 @@ export namespace closeLegalMatter {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedHours?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isUrgent?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly matterStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly matterTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly matterType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly priorityLevel: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace closeLegalMatter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status.
+     * Closes an open legal matter, setting the closedAt timestamp and deactivating its workspace.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeLegalMatter.Params,
@@ -140,30 +164,33 @@ export namespace closeLegalMatter {
 }
 
 /**
- * Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status.
+ * Closes an open legal matter, setting the closedAt timestamp and deactivating its workspace.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [closedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"double">} [estimatedHours]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isUrgent]
  * @param {ActionParam.PrimitiveType<"string">} matterStatus
  * @param {ActionParam.PrimitiveType<"string">} matterTitle
- * @param {ActionParam.PrimitiveType<"string">} matterType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [priorityLevel]
+ * @param {ActionParam.PrimitiveType<"integer">} priorityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeLegalMatter extends ActionDefinition<closeLegalMatter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeLegalMatter';
-    description: 'Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status.';
+    description: 'Closes an open legal matter, setting the closedAt timestamp and deactivating its workspace.';
     displayName: 'Close Legal Matter';
     modifiedEntities: {
       LegalMatter: {

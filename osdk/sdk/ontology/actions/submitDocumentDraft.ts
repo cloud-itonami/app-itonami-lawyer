@@ -17,17 +17,17 @@ export namespace submitDocumentDraft {
       nullable: true;
       type: 'boolean';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    documentType: {
-      displayName: 'DocumentType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     draftStatus: {
       displayName: 'DraftStatus';
@@ -59,17 +59,29 @@ export namespace submitDocumentDraft {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,20 +98,20 @@ export namespace submitDocumentDraft {
     wordCount: {
       displayName: 'WordCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
   };
 
   /**
-   * Submits a document draft for review, updating its status from drafting to review.
+   * Submits a document draft for review within its matter workspace, updating draft status.
    */
   export interface Params {
     readonly aiAssisted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly documentType: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly draftStatus: ActionParam.PrimitiveType<'string'>;
 
@@ -111,21 +123,25 @@ export namespace submitDocumentDraft {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly wordCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a document draft for review, updating its status from drafting to review.
+     * Submits a document draft for review within its matter workspace, updating draft status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitDocumentDraft.Params,
@@ -140,30 +156,32 @@ export namespace submitDocumentDraft {
 }
 
 /**
- * Submits a document draft for review, updating its status from drafting to review.
+ * Submits a document draft for review within its matter workspace, updating draft status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [aiAssisted]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentType
  * @param {ActionParam.PrimitiveType<"string">} draftStatus
  * @param {ActionParam.PrimitiveType<"string">} draftTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
+ * @param {ActionParam.PrimitiveType<"integer">} wordCount
  */
 export interface submitDocumentDraft extends ActionDefinition<submitDocumentDraft.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitDocumentDraft';
-    description: 'Submits a document draft for review, updating its status from drafting to review.';
+    description: 'Submits a document draft for review within its matter workspace, updating draft status.';
     displayName: 'Submit Document Draft';
     modifiedEntities: {
       DocumentDraft: {

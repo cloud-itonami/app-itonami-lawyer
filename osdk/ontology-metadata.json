@@ -2,7 +2,7 @@
   "actionTypes": {
     "accept-grant-request": {
       "apiName": "accept-grant-request",
-      "description": "Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter.",
+      "description": "Approves a pending grant request, linking it to an attorney and updating its status.",
       "displayName": "Accept Grant Request",
       "operations": [
         {
@@ -11,12 +11,215 @@
         }
       ],
       "parameters": {
-        "acceptedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AcceptedAt",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decidedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecidedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequestStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "requestTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RequestTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "requestedHours": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RequestedHours",
+          "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.accept-grant-request",
+      "status": "ACTIVE"
+    },
+    "close-legal-matter": {
+      "apiName": "close-legal-matter",
+      "description": "Closes an open legal matter, setting the closedAt timestamp and deactivating its workspace.",
+      "displayName": "Close Legal Matter",
+      "operations": [
+        {
+          "objectTypeApiName": "LegalMatter",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -118,172 +321,14 @@
             }
           }
         },
-        "grantStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GrantStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "grantTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GrantTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "requestedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RequestedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "requiresUrgency": {
+        "isUrgent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RequiresUrgency",
+          "displayName": "IsUrgent",
           "required": false,
           "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.accept-grant-request",
-      "status": "ACTIVE"
-    },
-    "close-legal-matter": {
-      "apiName": "close-legal-matter",
-      "description": "Closes an open or in-progress matter, setting the closedAt timestamp and finalizing status.",
-      "displayName": "Close Legal Matter",
-      "operations": [
-        {
-          "objectTypeApiName": "LegalMatter",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "closedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClosedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "matterStatus": {
           "dataType": {
@@ -303,13 +348,13 @@
           "required": true,
           "typeClasses": []
         },
-        "matterType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MatterType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "openedAt": {
@@ -327,6 +372,15 @@
           },
           "description": "",
           "displayName": "PriorityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +408,7 @@
     },
     "create-matter-workspace": {
       "apiName": "create-matter-workspace",
-      "description": "Creates a new workspace to group related matters for focused attorney workflow.",
+      "description": "Creates a new matter workspace linked to a legal matter, initializing document and log tracking.",
       "displayName": "Create Matter Workspace",
       "operations": [
         {
@@ -363,12 +417,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DocumentCount",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +533,30 @@
           "required": true,
           "typeClasses": []
         },
-        "matterCount": {
+        "lastModifiedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "MatterCount",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -496,15 +586,6 @@
           "displayName": "WorkspaceName",
           "required": true,
           "typeClasses": []
-        },
-        "workspaceType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkspaceType",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.create-matter-workspace",
@@ -512,7 +593,7 @@
     },
     "log-work-note": {
       "apiName": "log-work-note",
-      "description": "Creates a new time-tracking entry against a matter with hours and activity details.",
+      "description": "Records a time-tracking entry against a legal matter with hours and narrative.",
       "displayName": "Log Work Note",
       "operations": [
         {
@@ -521,12 +602,12 @@
         }
       ],
       "parameters": {
-        "activityCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActivityCode",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -634,15 +715,15 @@
           },
           "description": "",
           "displayName": "IsBillable",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "logDescription": {
+        "logNote": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LogDescription",
+          "displayName": "LogNote",
           "required": true,
           "typeClasses": []
         },
@@ -652,7 +733,25 @@
           },
           "description": "",
           "displayName": "LoggedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +778,7 @@
     },
     "submit-document-draft": {
       "apiName": "submit-document-draft",
-      "description": "Submits a document draft for review, updating its status from drafting to review.",
+      "description": "Submits a document draft for review within its matter workspace, updating draft status.",
       "displayName": "Submit Document Draft",
       "operations": [
         {
@@ -697,21 +796,21 @@
           "required": false,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentType",
           "required": true,
           "typeClasses": []
         },
@@ -778,15 +877,6 @@
             }
           }
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -822,6 +912,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -846,7 +963,7 @@
           },
           "description": "",
           "displayName": "WordCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         }
       },
@@ -856,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-lawyer under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AttorneyProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,10 +1084,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "ownedMatters",
+          "apiName": "assignedMatters",
           "cardinality": "MANY",
-          "displayName": "ownedMatters",
-          "linkTypeRid": "ri.AttorneyProfile.attorney-profile-owns-matter.LegalMatter",
+          "displayName": "assignedMatters",
+          "linkTypeRid": "ri.AttorneyProfile.attorney-matter-assignment.LegalMatter",
           "objectTypeApiName": "LegalMatter",
           "status": "ACTIVE"
         }
@@ -987,7 +1096,7 @@
         "aliases": [],
         "apiName": "AttorneyProfile",
         "datasources": [],
-        "description": "Profile record for an attorney operating within the portal, including practice areas and availability.",
+        "description": "Profile record for an attorney practicing in the portal, including credentials and availability.",
         "displayName": "Attorney Profile",
         "icon": {
           "color": "#2D72D2",
@@ -997,12 +1106,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "barNumber": {
+          "activeMatterCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActiveMatterCount",
+            "rid": "ri.AttorneyProfile.activeMatterCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BarNumber",
-            "rid": "ri.AttorneyProfile.barNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttorneyProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1081,48 +1202,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hourlyRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HourlyRate",
-            "rid": "ri.AttorneyProfile.hourlyRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isAcceptingGrants": {
+          "isAvailable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAcceptingGrants",
-            "rid": "ri.AttorneyProfile.isAcceptingGrants",
+            "displayName": "IsAvailable",
+            "rid": "ri.AttorneyProfile.isAvailable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
+          "joinedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastActiveAt",
-            "rid": "ri.AttorneyProfile.lastActiveAt",
+            "displayName": "JoinedAt",
+            "rid": "ri.AttorneyProfile.joinedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "practiceAreas": {
+          "licenseNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PracticeAreas",
-            "rid": "ri.AttorneyProfile.practiceAreas",
+            "displayName": "LicenseNumber",
+            "rid": "ri.AttorneyProfile.licenseNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttorneyProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "practiceArea": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PracticeArea",
+            "rid": "ri.AttorneyProfile.practiceArea",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttorneyProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1163,7 +1308,7 @@
     "DocumentDraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1172,12 +1317,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentMatter",
+          "apiName": "workspace",
           "cardinality": "ONE",
-          "displayName": "parentMatter",
+          "displayName": "workspace",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LegalMatter.matter-has-document-draft.DocumentDraft",
-          "objectTypeApiName": "LegalMatter",
+          "linkTypeRid": "ri.MatterWorkspace.matter-document-draft.DocumentDraft",
+          "objectTypeApiName": "MatterWorkspace",
           "status": "ACTIVE"
         }
       ],
@@ -1185,7 +1330,7 @@
         "aliases": [],
         "apiName": "DocumentDraft",
         "datasources": [],
-        "description": "An AI-assisted or manually authored document draft associated with a legal matter.",
+        "description": "A draft legal document produced within a matter workspace, potentially AI-assisted.",
         "displayName": "Document Draft",
         "icon": {
           "color": "#2D72D2",
@@ -1207,24 +1352,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.DocumentDraft.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DocumentDraft.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentType": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DocumentType",
-            "rid": "ri.DocumentDraft.documentType",
+            "displayName": "CreatedAt",
+            "rid": "ri.DocumentDraft.createdAt",
             "status": {
               "type": "active"
             },
@@ -1291,24 +1436,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.DocumentDraft.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.DocumentDraft.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DocumentDraft.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DocumentDraft.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.DocumentDraft.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1361,7 +1530,7 @@
     "GrantRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1370,10 +1539,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedMatters",
+          "apiName": "relatedMatters",
           "cardinality": "MANY",
-          "displayName": "linkedMatters",
-          "linkTypeRid": "ri.GrantRequest.grant-request-linked-to-matter.LegalMatter",
+          "displayName": "relatedMatters",
+          "linkTypeRid": "ri.GrantRequest.grant-request-matter.LegalMatter",
           "objectTypeApiName": "LegalMatter",
           "status": "ACTIVE"
         }
@@ -1382,7 +1551,7 @@
         "aliases": [],
         "apiName": "GrantRequest",
         "datasources": [],
-        "description": "An incoming grant or engagement request that an attorney can accept or decline.",
+        "description": "A request for legal assistance or resource allocation that must be accepted or declined by an attorney.",
         "displayName": "Grant Request",
         "icon": {
           "color": "#2D72D2",
@@ -1392,12 +1561,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AcceptedAt",
-            "rid": "ri.GrantRequest.acceptedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrantRequest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1410,6 +1579,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.GrantRequest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decidedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecidedAt",
+            "rid": "ri.GrantRequest.decidedAt",
             "status": {
               "type": "active"
             },
@@ -1440,18 +1621,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedHours": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedHours",
-            "rid": "ri.GrantRequest.estimatedHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1476,48 +1645,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GrantStatus",
-            "rid": "ri.GrantRequest.grantStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GrantTitle",
-            "rid": "ri.GrantRequest.grantTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requestedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RequestedAt",
-            "rid": "ri.GrantRequest.requestedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requiresUrgency": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresUrgency",
-            "rid": "ri.GrantRequest.requiresUrgency",
+            "displayName": "IsApproved",
+            "rid": "ri.GrantRequest.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrantRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrantRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequestStatus",
+            "rid": "ri.GrantRequest.requestStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequestTitle",
+            "rid": "ri.GrantRequest.requestTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedHours": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RequestedHours",
+            "rid": "ri.GrantRequest.requestedHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.GrantRequest.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1558,7 +1763,7 @@
     "LegalMatter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1567,46 +1772,55 @@
       },
       "linkTypes": [
         {
-          "apiName": "workLogEntries",
+          "apiName": "workspaces",
           "cardinality": "MANY",
-          "displayName": "workLogEntries",
-          "linkTypeRid": "ri.LegalMatter.matter-has-work-log.WorkLogEntry",
+          "displayName": "workspaces",
+          "linkTypeRid": "ri.LegalMatter.matter-workspace.MatterWorkspace",
+          "objectTypeApiName": "MatterWorkspace",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "workLogs",
+          "cardinality": "MANY",
+          "displayName": "workLogs",
+          "linkTypeRid": "ri.LegalMatter.matter-work-log.WorkLogEntry",
           "objectTypeApiName": "WorkLogEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "documentDrafts",
-          "cardinality": "MANY",
-          "displayName": "documentDrafts",
-          "linkTypeRid": "ri.LegalMatter.matter-has-document-draft.DocumentDraft",
-          "objectTypeApiName": "DocumentDraft",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceGrant",
+          "apiName": "attorney",
           "cardinality": "ONE",
-          "displayName": "sourceGrant",
+          "displayName": "attorney",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrantRequest.grant-request-linked-to-matter.LegalMatter",
-          "objectTypeApiName": "GrantRequest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "assignedAttorney",
-          "cardinality": "ONE",
-          "displayName": "assignedAttorney",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AttorneyProfile.attorney-profile-owns-matter.LegalMatter",
+          "linkTypeRid": "ri.AttorneyProfile.attorney-matter-assignment.LegalMatter",
           "objectTypeApiName": "AttorneyProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentWorkspace",
+          "apiName": "grantRequest",
           "cardinality": "ONE",
-          "displayName": "parentWorkspace",
+          "displayName": "grantRequest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MatterWorkspace.workspace-contains-matter.LegalMatter",
-          "objectTypeApiName": "MatterWorkspace",
+          "linkTypeRid": "ri.GrantRequest.grant-request-matter.LegalMatter",
+          "objectTypeApiName": "GrantRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.lawyer-attorney-portal-to-repository-anchor.LegalMatter",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.lawyer-attorney-portal-to-canonical-parent.LegalMatter",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1614,7 +1828,7 @@
         "aliases": [],
         "apiName": "LegalMatter",
         "datasources": [],
-        "description": "A legal matter or case assigned to an attorney, representing the core unit of legal work.",
+        "description": "A legal matter or case managed by an attorney, representing the core unit of legal work.",
         "displayName": "Legal Matter",
         "icon": {
           "color": "#2D72D2",
@@ -1624,12 +1838,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "closedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ClosedAt",
-            "rid": "ri.LegalMatter.closedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LegalMatter.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1672,6 +1886,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedHours": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedHours",
+            "rid": "ri.LegalMatter.estimatedHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1690,6 +1916,18 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.LegalMatter.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isUrgent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsUrgent",
+            "rid": "ri.LegalMatter.isUrgent",
             "status": {
               "type": "active"
             },
@@ -1720,12 +1958,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matterType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MatterType",
-            "rid": "ri.LegalMatter.matterType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LegalMatter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1750,6 +1988,18 @@
             },
             "displayName": "PriorityLevel",
             "rid": "ri.LegalMatter.priorityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LegalMatter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1790,7 +2040,7 @@
     "MatterWorkspace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1799,11 +2049,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "workspaceMatters",
-          "cardinality": "MANY",
-          "displayName": "workspaceMatters",
-          "linkTypeRid": "ri.MatterWorkspace.workspace-contains-matter.LegalMatter",
+          "apiName": "matter",
+          "cardinality": "ONE",
+          "displayName": "matter",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LegalMatter.matter-workspace.MatterWorkspace",
           "objectTypeApiName": "LegalMatter",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "drafts",
+          "cardinality": "MANY",
+          "displayName": "drafts",
+          "linkTypeRid": "ri.MatterWorkspace.matter-document-draft.DocumentDraft",
+          "objectTypeApiName": "DocumentDraft",
           "status": "ACTIVE"
         }
       ],
@@ -1811,7 +2070,7 @@
         "aliases": [],
         "apiName": "MatterWorkspace",
         "datasources": [],
-        "description": "A workspace aggregation that groups related matters, drafts, and logs for a focused working context.",
+        "description": "A collaborative workspace associated with a legal matter, containing documents, notes, and assigned personnel.",
         "displayName": "Matter Workspace",
         "icon": {
           "color": "#2D72D2",
@@ -1821,12 +2080,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MatterWorkspace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.MatterWorkspace.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DocumentCount",
+            "rid": "ri.MatterWorkspace.documentCount",
             "status": {
               "type": "active"
             },
@@ -1893,12 +2176,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matterCount": {
+          "lastModifiedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "MatterCount",
-            "rid": "ri.MatterWorkspace.matterCount",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.MatterWorkspace.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MatterWorkspace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MatterWorkspace.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1940,18 +2247,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workspaceType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkspaceType",
-            "rid": "ri.MatterWorkspace.workspaceType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MatterWorkspace",
@@ -1963,7 +2258,7 @@
     "WorkLogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1972,11 +2267,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentMatter",
+          "apiName": "matter",
           "cardinality": "ONE",
-          "displayName": "parentMatter",
+          "displayName": "matter",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LegalMatter.matter-has-work-log.WorkLogEntry",
+          "linkTypeRid": "ri.LegalMatter.matter-work-log.WorkLogEntry",
           "objectTypeApiName": "LegalMatter",
           "status": "ACTIVE"
         }
@@ -1985,7 +2280,7 @@
         "aliases": [],
         "apiName": "WorkLogEntry",
         "datasources": [],
-        "description": "A time-tracking entry logged by an attorney against a specific matter.",
+        "description": "A time-tracking entry recording work performed on a legal matter.",
         "displayName": "Work Log Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1995,12 +2290,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activityCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActivityCode",
-            "rid": "ri.WorkLogEntry.activityCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkLogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2091,12 +2386,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "logDescription": {
+          "logNote": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LogDescription",
-            "rid": "ri.WorkLogEntry.logDescription",
+            "displayName": "LogNote",
+            "rid": "ri.WorkLogEntry.logNote",
             "status": {
               "type": "active"
             },
@@ -2109,6 +2404,30 @@
             },
             "displayName": "LoggedAt",
             "rid": "ri.WorkLogEntry.loggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkLogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkLogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2145,54 +2464,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "lawyerAttorneyPortalGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "lawyerAttorneyPortalGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.lawyer-attorney-portal-to-repository-anchor.LegalMatter",
+          "objectTypeApiName": "LegalMatter",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "lawyerAttorneyPortalDomainItems",
+          "cardinality": "MANY",
+          "displayName": "lawyerAttorneyPortalDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.lawyer-attorney-portal-to-canonical-parent.LegalMatter",
+          "objectTypeApiName": "LegalMatter",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLawyer",
-    "description": "Ontology for an attorney-facing legal practice portal covering matters, grants, document drafts, and time logging workflows.",
+    "description": "Ontology for an attorney-facing legal practice portal covering matter workspaces, grant requests, document drafts, work logs, and attorney profiles.",
     "displayName": "Lawyer Attorney Portal Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-lawyer-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
