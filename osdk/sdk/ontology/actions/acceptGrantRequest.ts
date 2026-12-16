@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acceptGrantRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptedAt: {
-      displayName: 'AcceptedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    decidedAt: {
+      displayName: 'DecidedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -35,12 +41,6 @@ export namespace acceptGrantRequest {
       nullable: false;
       type: 'string';
     };
-    estimatedHours: {
-      displayName: 'EstimatedHours';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,29 +53,47 @@ export namespace acceptGrantRequest {
       nullable: false;
       type: 'string';
     };
-    grantStatus: {
-      displayName: 'GrantStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    grantTitle: {
-      displayName: 'GrantTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    requestedAt: {
-      displayName: 'RequestedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    requiresUrgency: {
-      displayName: 'RequiresUrgency';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedHours: {
+      displayName: 'RequestedHours';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    requestStatus: {
+      displayName: 'RequestStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    requestTitle: {
+      displayName: 'RequestTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submittedAt: {
+      displayName: 'SubmittedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +110,36 @@ export namespace acceptGrantRequest {
   };
 
   /**
-   * Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter.
+   * Approves a pending grant request, linking it to an attorney and updating its status.
    */
   export interface Params {
-    readonly acceptedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedHours?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantStatus: ActionParam.PrimitiveType<'string'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly grantTitle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresUrgency?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly requestedHours: ActionParam.PrimitiveType<'double'>;
+
+    readonly requestStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly requestTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace acceptGrantRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter.
+     * Approves a pending grant request, linking it to an attorney and updating its status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acceptGrantRequest.Params,
@@ -140,30 +164,33 @@ export namespace acceptGrantRequest {
 }
 
 /**
- * Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter.
+ * Approves a pending grant request, linking it to an attorney and updating its status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [acceptedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"double">} [estimatedHours]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} grantStatus
- * @param {ActionParam.PrimitiveType<"string">} grantTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} requestedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresUrgency]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} requestedHours
+ * @param {ActionParam.PrimitiveType<"string">} requestStatus
+ * @param {ActionParam.PrimitiveType<"string">} requestTitle
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acceptGrantRequest extends ActionDefinition<acceptGrantRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acceptGrantRequest';
-    description: 'Accepts a pending grant request and transitions it to accepted status, optionally linking it to a new matter.';
+    description: 'Approves a pending grant request, linking it to an attorney and updating its status.';
     displayName: 'Accept Grant Request';
     modifiedEntities: {
       GrantRequest: {

@@ -1,11 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkLogEntry } from './WorkLogEntry.js';
-import type { DocumentDraft } from './DocumentDraft.js';
-import type { GrantRequest } from './GrantRequest.js';
-import type { AttorneyProfile } from './AttorneyProfile.js';
 import type { MatterWorkspace } from './MatterWorkspace.js';
+import type { WorkLogEntry } from './WorkLogEntry.js';
+import type { AttorneyProfile } from './AttorneyProfile.js';
+import type { GrantRequest } from './GrantRequest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,35 +22,39 @@ import type {
 
 export namespace LegalMatter {
   export type PropertyKeys =
-    | 'closedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isUrgent'
     | 'matterStatus'
     | 'matterTitle'
-    | 'matterType'
+    | 'ontologyVerificationState'
     | 'openedAt'
     | 'priorityLevel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedAttorney: $SingleLinkAccessor<AttorneyProfile>;
-    readonly documentDrafts: DocumentDraft.ObjectSet;
-    readonly parentWorkspace: $SingleLinkAccessor<MatterWorkspace>;
-    readonly sourceGrant: $SingleLinkAccessor<GrantRequest>;
-    readonly workLogEntries: WorkLogEntry.ObjectSet;
+    readonly attorney: $SingleLinkAccessor<AttorneyProfile>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly grantRequest: $SingleLinkAccessor<GrantRequest>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly workLogs: WorkLogEntry.ObjectSet;
+    readonly workspaces: MatterWorkspace.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,6 +76,12 @@ export namespace LegalMatter {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedHours'
+     */
+    readonly estimatedHours: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,6 +91,12 @@ export namespace LegalMatter {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsUrgent'
+     */
+    readonly isUrgent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +112,9 @@ export namespace LegalMatter {
     /**
      *   property status: active
      *
-     *   display name: 'MatterType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matterType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,6 +127,12 @@ export namespace LegalMatter {
      *   display name: 'PriorityLevel'
      */
     readonly priorityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +175,7 @@ export interface LegalMatter extends $ObjectTypeDefinition {
     strictProps: LegalMatter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LegalMatter';
-    description: 'A legal matter or case assigned to an attorney, representing the core unit of legal work.';
+    description: 'A legal matter or case managed by an attorney, representing the core unit of legal work.';
     displayName: 'Legal Matter';
     icon: {
       type: 'blueprint';
@@ -161,17 +184,18 @@ export interface LegalMatter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedAttorney: $ObjectMetadata.Link<AttorneyProfile, false>;
-      documentDrafts: $ObjectMetadata.Link<DocumentDraft, true>;
-      parentWorkspace: $ObjectMetadata.Link<MatterWorkspace, false>;
-      sourceGrant: $ObjectMetadata.Link<GrantRequest, false>;
-      workLogEntries: $ObjectMetadata.Link<WorkLogEntry, true>;
+      attorney: $ObjectMetadata.Link<AttorneyProfile, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      grantRequest: $ObjectMetadata.Link<GrantRequest, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      workLogs: $ObjectMetadata.Link<WorkLogEntry, true>;
+      workspaces: $ObjectMetadata.Link<MatterWorkspace, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,9 +204,9 @@ export interface LegalMatter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClosedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +228,12 @@ export interface LegalMatter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedHours'
+       */
+      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,6 +243,12 @@ export interface LegalMatter extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsUrgent'
+       */
+      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +264,9 @@ export interface LegalMatter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatterType'
+       *   display name: 'OntologyVerificationState'
        */
-      matterType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +279,12 @@ export interface LegalMatter extends $ObjectTypeDefinition {
        *   display name: 'PriorityLevel'
        */
       priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

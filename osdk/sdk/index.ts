@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AttorneyProfile,
   DocumentDraft,
+  RepositoryAnchor,
   GrantRequest,
   LegalMatter,
   MatterWorkspace,
+  SekaiShushuDomain,
   WorkLogEntry,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -17,7 +17,7 @@ import type {
 
 export namespace WorkLogEntry {
   export type PropertyKeys =
-    | 'activityCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,22 +25,24 @@ export namespace WorkLogEntry {
     | 'governanceStatus'
     | 'hoursLogged'
     | 'isBillable'
-    | 'logDescription'
     | 'loggedAt'
+    | 'logNote'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentMatter: $SingleLinkAccessor<LegalMatter>;
+    readonly matter: $SingleLinkAccessor<LegalMatter>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace WorkLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LogDescription'
-     */
-    readonly logDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LoggedAt'
      */
     readonly loggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LogNote'
+     */
+    readonly logNote: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface WorkLogEntry extends $ObjectTypeDefinition {
     strictProps: WorkLogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkLogEntry';
-    description: 'A time-tracking entry logged by an attorney against a specific matter.';
+    description: 'A time-tracking entry recording work performed on a legal matter.';
     displayName: 'Work Log Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface WorkLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentMatter: $ObjectMetadata.Link<LegalMatter, false>;
+      matter: $ObjectMetadata.Link<LegalMatter, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface WorkLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityCode'
+       *   display name: 'CanonicalTargetId'
        */
-      activityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface WorkLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogDescription'
-       */
-      logDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LoggedAt'
        */
       loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LogNote'
+       */
+      logNote: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

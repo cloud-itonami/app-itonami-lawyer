@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LegalMatter } from './LegalMatter.js';
+import type { DocumentDraft } from './DocumentDraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,45 @@ import type {
 
 export namespace MatterWorkspace {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'matterCount'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workspaceName'
-    | 'workspaceType';
+    | 'workspaceName';
 
   export interface Links {
-    readonly workspaceMatters: LegalMatter.ObjectSet;
+    readonly drafts: DocumentDraft.ObjectSet;
+    readonly matter: $SingleLinkAccessor<LegalMatter>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentCount'
+     */
+    readonly documentCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +90,21 @@ export namespace MatterWorkspace {
     /**
      *   property status: active
      *
-     *   display name: 'MatterCount'
+     *   display name: 'LastModifiedAt'
      */
-    readonly matterCount: $PropType['integer'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +123,6 @@ export namespace MatterWorkspace {
      *   display name: 'WorkspaceName'
      */
     readonly workspaceName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkspaceType'
-     */
-    readonly workspaceType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +153,7 @@ export interface MatterWorkspace extends $ObjectTypeDefinition {
     strictProps: MatterWorkspace.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MatterWorkspace';
-    description: 'A workspace aggregation that groups related matters, drafts, and logs for a focused working context.';
+    description: 'A collaborative workspace associated with a legal matter, containing documents, notes, and assigned personnel.';
     displayName: 'Matter Workspace';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface MatterWorkspace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      workspaceMatters: $ObjectMetadata.Link<LegalMatter, true>;
+      drafts: $ObjectMetadata.Link<DocumentDraft, true>;
+      matter: $ObjectMetadata.Link<LegalMatter, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +178,21 @@ export interface MatterWorkspace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentCount'
+       */
+      documentCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +226,21 @@ export interface MatterWorkspace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatterCount'
+       *   display name: 'LastModifiedAt'
        */
-      matterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +259,6 @@ export interface MatterWorkspace extends $ObjectTypeDefinition {
        *   display name: 'WorkspaceName'
        */
       workspaceName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkspaceType'
-       */
-      workspaceType: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MatterWorkspace';
     status: 'ACTIVE';

@@ -17,31 +17,40 @@ import type {
 
 export namespace AttorneyProfile {
   export type PropertyKeys =
-    | 'barNumber'
+    | 'activeMatterCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hourlyRate'
-    | 'isAcceptingGrants'
-    | 'lastActiveAt'
-    | 'practiceAreas'
+    | 'isAvailable'
+    | 'joinedAt'
+    | 'licenseNumber'
+    | 'ontologyVerificationState'
+    | 'practiceArea'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ownedMatters: LegalMatter.ObjectSet;
+    readonly assignedMatters: LegalMatter.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BarNumber'
+     *   display name: 'ActiveMatterCount'
      */
-    readonly barNumber: $PropType['string'] | undefined;
+    readonly activeMatterCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +90,39 @@ export namespace AttorneyProfile {
     /**
      *   property status: active
      *
-     *   display name: 'HourlyRate'
+     *   display name: 'IsAvailable'
      */
-    readonly hourlyRate: $PropType['double'] | undefined;
+    readonly isAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAcceptingGrants'
+     *   display name: 'JoinedAt'
      */
-    readonly isAcceptingGrants: $PropType['boolean'] | undefined;
+    readonly joinedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'LicenseNumber'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly licenseNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeAreas'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly practiceAreas: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PracticeArea'
+     */
+    readonly practiceArea: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface AttorneyProfile extends $ObjectTypeDefinition {
     strictProps: AttorneyProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AttorneyProfile';
-    description: 'Profile record for an attorney operating within the portal, including practice areas and availability.';
+    description: 'Profile record for an attorney practicing in the portal, including credentials and availability.';
     displayName: 'Attorney Profile';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface AttorneyProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ownedMatters: $ObjectMetadata.Link<LegalMatter, true>;
+      assignedMatters: $ObjectMetadata.Link<LegalMatter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,15 @@ export interface AttorneyProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BarNumber'
+       *   display name: 'ActiveMatterCount'
        */
-      barNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      activeMatterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +237,39 @@ export interface AttorneyProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HourlyRate'
+       *   display name: 'IsAvailable'
        */
-      hourlyRate: $PropertyDef<'double', 'nullable', 'single'>;
+      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAcceptingGrants'
+       *   display name: 'JoinedAt'
        */
-      isAcceptingGrants: $PropertyDef<'boolean', 'nullable', 'single'>;
+      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'LicenseNumber'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeAreas'
+       *   display name: 'OntologyVerificationState'
        */
-      practiceAreas: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PracticeArea'
+       */
+      practiceArea: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

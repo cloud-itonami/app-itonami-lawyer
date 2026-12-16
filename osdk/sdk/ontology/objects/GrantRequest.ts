@@ -17,37 +17,46 @@ import type {
 
 export namespace GrantRequest {
   export type PropertyKeys =
-    | 'acceptedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'decidedAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantStatus'
-    | 'grantTitle'
-    | 'requestedAt'
-    | 'requiresUrgency'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestedHours'
+    | 'requestStatus'
+    | 'requestTitle'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly linkedMatters: LegalMatter.ObjectSet;
+    readonly relatedMatters: LegalMatter.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecidedAt'
+     */
+    readonly decidedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +72,6 @@ export namespace GrantRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedHours'
-     */
-    readonly estimatedHours: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +84,45 @@ export namespace GrantRequest {
     /**
      *   property status: active
      *
-     *   display name: 'GrantStatus'
+     *   display name: 'IsApproved'
      */
-    readonly grantStatus: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GrantTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly grantTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresUrgency'
+     *   display name: 'RequestedHours'
      */
-    readonly requiresUrgency: $PropType['boolean'] | undefined;
+    readonly requestedHours: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestStatus'
+     */
+    readonly requestStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestTitle'
+     */
+    readonly requestTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface GrantRequest extends $ObjectTypeDefinition {
     strictProps: GrantRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrantRequest';
-    description: 'An incoming grant or engagement request that an attorney can accept or decline.';
+    description: 'A request for legal assistance or resource allocation that must be accepted or declined by an attorney.';
     displayName: 'Grant Request';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface GrantRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedMatters: $ObjectMetadata.Link<LegalMatter, true>;
+      relatedMatters: $ObjectMetadata.Link<LegalMatter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +189,21 @@ export interface GrantRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecidedAt'
+       */
+      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +219,6 @@ export interface GrantRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedHours'
-       */
-      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +231,45 @@ export interface GrantRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantStatus'
+       *   display name: 'IsApproved'
        */
-      grantStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrantTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      grantTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresUrgency'
+       *   display name: 'RequestedHours'
        */
-      requiresUrgency: $PropertyDef<'boolean', 'nullable', 'single'>;
+      requestedHours: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestStatus'
+       */
+      requestStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestTitle'
+       */
+      requestTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
